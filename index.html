@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ambros Ilocos Cornik | The Original Ilocos Cornik Since 1980</title>
+  <meta name="description" content="Ambros Ilocos Cornik is a pioneer cornik manufacturer in Candon City, Ilocos Sur, established in 1980. FDA registered and proudly Ilokano.">
+  <link rel="shortcut icon" href="assets/images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f8f1e7;
+      --cream-2: #fffaf2;
+      --corn: #d9a441;
+      --brown: #4b2e1f;
+      --brick: #9b3b2a;
+      --ink: #1f1f1f;
+      --muted: #6f6258;
+      --line: rgba(75, 46, 31, .16);
+      --shadow: 0 18px 55px rgba(75, 46, 31, .13);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(217, 164, 65, .08) 25%, transparent 25%) 0 0 / 34px 34px,
+        linear-gradient(225deg, rgba(155, 59, 42, .055) 25%, transparent 25%) 0 0 / 34px 34px,
+        var(--cream);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--brick);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--corn);
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--brown);
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 680px;
+      margin: 0;
+      font-size: clamp(2.75rem, 6.2vw, 5.2rem);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2.1rem, 5vw, 4rem);
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 18px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--brown);
+      color: #fffaf2;
+      font-weight: 800;
+      line-height: 1;
+      box-shadow: 0 10px 28px rgba(75, 46, 31, .2);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--brown);
+      border-color: rgba(75, 46, 31, .28);
+      box-shadow: none;
+    }
+
+    .btn.small {
+      min-height: 38px;
+      padding: 10px 15px;
+      font-size: .9rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 241, 231, .92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 190px;
+    }
+
+    .brand img {
+      width: 72px;
+      height: auto;
+    }
+
+    .brand span {
+      color: var(--brown);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 3vw, 32px);
+      font-size: .9rem;
+      font-weight: 800;
+      color: var(--brown);
+    }
+
+    .nav-links a {
+      opacity: .82;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--brick);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 54px 0 42px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto;
+      pointer-events: none;
+      opacity: .45;
+    }
+
+    .hero::before {
+      top: 34px;
+      right: 4vw;
+      width: 260px;
+      height: 260px;
+      background: url("assets/images/separator.png") center / 70px 3px repeat;
+      transform: rotate(45deg);
+    }
+
+    .hero::after {
+      bottom: 24px;
+      left: -70px;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(155, 59, 42, .22);
+      border-radius: 50%;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(320px, .88fr);
+      align-items: center;
+      gap: clamp(34px, 6vw, 76px);
+    }
+
+    .hero-copy { padding-top: 8px; }
+
+    .hero-copy p {
+      max-width: 610px;
+      margin-top: 24px;
+      font-size: clamp(1.02rem, 2vw, 1.22rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+      color: var(--brown);
+      font-size: .88rem;
+      font-weight: 800;
+    }
+
+    .hero-notes span {
+      padding: 8px 12px;
+      border: 1px solid rgba(75, 46, 31, .16);
+      border-radius: 999px;
+      background: rgba(255, 250, 242, .72);
+    }
+
+    .hero-media {
+      position: relative;
+      padding: 24px;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(217, 164, 65, .24), rgba(155, 59, 42, .12)),
+        var(--cream-2);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-media > img:not(.since-badge) {
+      width: 100%;
+      border-radius: var(--radius);
+      object-fit: contain;
+      aspect-ratio: 1 / .92;
+      background: #fffdf8;
+    }
+
+    .since-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: min(34%, 148px);
+      padding: 12px;
+      border-radius: 50%;
+      background: rgba(255, 250, 242, .92);
+      box-shadow: 0 12px 32px rgba(75, 46, 31, .18);
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(260px, .55fr);
+      align-items: end;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    .story {
+      background: var(--cream-2);
+      border-block: 1px solid var(--line);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(300px, 1.1fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .story-card {
+      padding: clamp(26px, 5vw, 48px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fffdf8;
+      box-shadow: var(--shadow);
+    }
+
+    .story-card p + p {
+      margin-top: 16px;
+    }
+
+    .story-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      padding: 18px 14px;
+      border-radius: var(--radius);
+      background: rgba(217, 164, 65, .16);
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--brown);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .story-image {
+      min-height: 440px;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(rgba(75, 46, 31, .08), rgba(75, 46, 31, .08)),
+        url("assets/images/ambros-sliderbg.jpg") center / cover;
+      box-shadow: var(--shadow);
+    }
+
+    .products {
+      background:
+        linear-gradient(rgba(248, 241, 231, .88), rgba(248, 241, 231, .88)),
+        url("assets/images/stripes/stripes_5_b.png") center / 9px 9px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-card,
+    .feature-card,
+    .step-card,
+    .contact-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 250, 242, .92);
+      box-shadow: 0 10px 30px rgba(75, 46, 31, .08);
+    }
+
+    .product-card {
+      overflow: hidden;
+    }
+
+    .product-card img {
+      width: 100%;
+      aspect-ratio: 1.18 / 1;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .product-body {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .flavor-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(155, 59, 42, .1);
+      color: var(--brick);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sizes span {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(217, 164, 65, .2);
+      color: var(--brown);
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    .features-grid,
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card,
+    .step-card {
+      padding: 24px;
+    }
+
+    .feature-icon {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      background: var(--corn);
+      color: var(--brown);
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .step-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background: var(--brown);
+      color: #fffaf2;
+      font-weight: 900;
+    }
+
+    .step-card img {
+      width: 58px;
+      height: 58px;
+      margin-bottom: 12px;
+      object-fit: contain;
+    }
+
+    .reseller {
+      padding: 0;
+    }
+
+    .reseller-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px;
+      align-items: center;
+      padding: clamp(30px, 6vw, 56px);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(75, 46, 31, .92), rgba(155, 59, 42, .88)),
+        url("assets/images/whybuyambrosbg.jpg") center / cover;
+      color: #fffaf2;
+      box-shadow: var(--shadow);
+    }
+
+    .reseller-panel h2,
+    .reseller-panel p {
+      color: #fffaf2;
+    }
+
+    .reseller-panel p {
+      max-width: 600px;
+      opacity: .86;
+      margin-top: 14px;
+    }
+
+    .reseller-panel .btn {
+      background: var(--corn);
+      color: var(--brown);
+      box-shadow: none;
+    }
+
+    .contact {
+      background: var(--cream-2);
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(300px, 1.1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      padding: 28px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .contact-item {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      color: var(--brown);
+      font-weight: 800;
+    }
+
+    .contact-item span:first-child {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(217, 164, 65, .24);
+    }
+
+    .contact-item small {
+      display: block;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .outlet-note {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: rgba(155, 59, 42, .08);
+      color: var(--brown);
+      font-weight: 700;
+    }
+
+    .contact-art {
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(217, 164, 65, .18), rgba(155, 59, 42, .1)),
+        #fffdf8;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-art img {
+      width: min(390px, 100%);
+    }
+
+    footer {
+      padding: 48px 0 90px;
+      background: var(--brown);
+      color: #fffaf2;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.3fr) repeat(2, minmax(170px, .6fr));
+      gap: 30px;
+    }
+
+    footer img {
+      width: 86px;
+      margin-bottom: 14px;
+    }
+
+    footer p,
+    footer a {
+      color: rgba(255, 250, 242, .76);
+    }
+
+    footer h3 {
+      color: #fffaf2;
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 8px;
+    }
+
+    .copyright {
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 250, 242, .16);
+      color: rgba(255, 250, 242, .68);
+      font-size: .9rem;
+    }
+
+    .mobile-order {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 30;
+      display: none;
+      box-shadow: 0 12px 34px rgba(31, 31, 31, .24);
+    }
+
+    @media (max-width: 940px) {
+      .nav {
+        min-height: 72px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 46px;
+      }
+
+      .hero-grid,
+      .story-grid,
+      .section-head,
+      .contact-grid,
+      .reseller-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-media {
+        order: -1;
+      }
+
+      .story-image {
+        min-height: 310px;
+      }
+
+      .product-grid,
+      .features-grid,
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .brand span {
+        display: none;
+      }
+
+      .brand img {
+        width: 66px;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .hero {
+        padding-bottom: 30px;
+      }
+
+      .hero-media {
+        padding: 14px;
+      }
+
+      .hero-actions .btn {
+        flex: 1 1 100%;
+      }
+
+      .story-stats,
+      .product-grid,
+      .features-grid,
+      .steps-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-card img {
+        aspect-ratio: 1.4 / 1;
+      }
+
+      .reseller-panel {
+        text-align: left;
+      }
+
+      footer {
+        padding-bottom: 104px;
+      }
+
+      .mobile-order {
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Ambros Ilocos Cornik home">
+        <img src="assets/images/ambroslogo.png" alt="Ambros Ilocos Cornik logo" width="120" height="94">
+        <span>Ambros<br>Ilocos Cornik</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#resellers">Resellers</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn small" href="https://shopee.ph/mybizph">Order Now</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Established in Candon City</p>
+          <h1 id="hero-title">The Original Ilocos Cornik Since 1980</h1>
+          <p>Crunchy, flavorful, and proudly made in Candon City, Ilocos Sur — Ambros brings authentic Ilokano pasalubong to every pack.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://shopee.ph/mybizph">Shop Now</a>
+            <a class="btn secondary" href="#resellers">Become a Reseller</a>
+          </div>
+          <div class="hero-notes" aria-label="Brand highlights">
+            <span>FDA Registered</span>
+            <span>Bagar, Candon City</span>
+            <span>7 Cornik Flavors</span>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="assets/images/products/ambrosproductsbig-1.jpg" alt="Ambros Ilocos Cornik assorted product packs" width="800" height="625" fetchpriority="high">
+          <img class="since-badge" src="assets/images/since.png" alt="Since 1980" width="180" height="180">
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="about" aria-labelledby="story-title">
+      <div class="container story-grid">
+        <div class="story-image" role="img" aria-label="Ambros Ilocos Cornik heritage background"></div>
+        <div class="story-card">
+          <p class="eyebrow">Heritage Story</p>
+          <h2 id="story-title">Proudly Ilokano. Made in Candon.</h2>
+          <p>Ambros Ilocos Cornik is a long-standing Ilocos cornik brand rooted in local craftsmanship, pasalubong culture, and the everyday trust of customers who bring home a taste of Candon.</p>
+          <p>Established in 1980 in Bagar, Candon City, Ilocos Sur, Ambros continues to make safe, quality cornik at approachable prices as an FDA registered food manufacturer.</p>
+          <div class="story-stats">
+            <div class="stat"><strong>1980</strong><span>Established</span></div>
+            <div class="stat"><strong>7</strong><span>Flavors</span></div>
+            <div class="stat"><strong>2</strong><span>Pack Sizes</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Cornik Flavors</p>
+            <h2 id="products-title">Ilocos crunch for every craving.</h2>
+          </div>
+          <p>Choose from classic savory, sweet, and spicy Ambros flavors. Available in 160g and 320g packs for sharing, gifting, and pasalubong.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <img src="assets/images/products/ambrosproducts-1.jpg" alt="Ambros Ilocos Cornik Garlic flavor" loading="lazy" width="640" height="500">
+            <div class="product-body">
+              <div class="product-top"><h3>Garlic</h3><span class="flavor-tag">Classic</span></div>
+              <div class="sizes"><span>160g</span><span>320g</span></div>
+              <a class="btn small" href="https://shopee.ph/mybizph">Order</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <img src="assets/images/products/ambrosproducts-1.jpg" alt="Ambros Ilocos Cornik Cheese flavor" loading="lazy" width="640" height="500">
+            <div class="product-body">
+              <div class="product-top"><h3>Cheese</h3><span class="flavor-tag">Savory</span></div>
+              <div class="sizes"><span>160g</span><span>320g</span></div>
+              <a class="btn small" href="https://shopee.ph/mybizph">Order</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <img src="assets/images/products/ambrosproducts-1.jpg" alt="Ambros Ilocos Cornik Barbeque flavor" loading="lazy" width="640" height="500">
+            <div class="product-body">
+              <div class="product-top"><h3>Barbeque</h3><span class="flavor-tag">Smoky</span></div>
+              <div class="sizes"><span>160g</span><span>320g</span></div>
+              <a class="btn small" href="https://shopee.ph/mybizph">Order</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <img src="assets/images/products/ambrosproducts-1.jpg" alt="Ambros Ilocos Cornik Adobo-Spicy flavor" loading="lazy" width="640" height="500">
+            <div class="product-body">
+              <div class="product-top"><h3>Adobo-Spicy</h3><span class="flavor-tag">Spicy</span></div>
+              <div class="sizes"><span>160g</span><span>320g</span></div>
+              <a class="btn small" href="https://shopee.ph/mybizph">Order</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <img src="assets/images/products/ambrosproducts-1.jpg" alt="Ambros Ilocos Cornik Sweet and Spicy flavor" loading="lazy" width="640" height="500">
+            <div class="product-body">
+              <div class="product-top"><h3>Sweet &amp; Spicy</h3><span class="flavor-tag">Bold</span></div>
+              <div class="sizes"><span>160g</span><span>320g</span></div>
+              <a class="btn small" href="https://shopee.ph/mybizph">Order</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <img src="assets/images/products/ambrosproducts-1.jpg" alt="Ambros Ilocos Cornik Sweet flavor" loading="lazy" width="640" height="500">
+            <div class="product-body">
+              <div class="product-top"><h3>Sweet</h3><span class="flavor-tag">Light</span></div>
+              <div class="sizes"><span>160g</span><span>320g</span></div>
+              <a class="btn small" href="https://shopee.ph/mybizph">Order</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <img src="assets/images/products/ambrosproducts-1.jpg" alt="Ambros Ilocos Cornik Adobo-Garlic flavor" loading="lazy" width="640" height="500">
+            <div class="product-body">
+              <div class="product-top"><h3>Adobo-Garlic</h3><span class="flavor-tag">Local</span></div>
+              <div class="sizes"><span>160g</span><span>320g</span></div>
+              <a class="btn small" href="https://shopee.ph/mybizph">Order</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Why Ambros</p>
+            <h2 id="why-title">Trusted Ilokano quality in every pack.</h2>
+          </div>
+          <p>A familiar pasalubong name from Candon City, Ambros keeps its promise simple: flavorful cornik, consistent quality, and prices made for everyday customers.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card"><div class="feature-icon">1</div><h3>Pioneer Cornik Brand</h3><p>One of Candon City's original cornik makers, proudly established in 1980.</p></article>
+          <article class="feature-card"><div class="feature-icon">F</div><h3>FDA Registered</h3><p>Produced by an FDA registered food manufacturer in Bagar, Candon City.</p></article>
+          <article class="feature-card"><div class="feature-icon">P</div><h3>Best Ilokano Pasalubong</h3><p>A flavorful take-home treat that carries the taste and warmth of Ilocos.</p></article>
+          <article class="feature-card"><div class="feature-icon">Q</div><h3>Affordable Quality</h3><p>Crunchy, satisfying cornik made with care and priced for sharing.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="story" aria-labelledby="order-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">How to Order</p>
+            <h2 id="order-title">Simple ordering, straight from Ambros.</h2>
+          </div>
+          <p>Order through Shopee or contact Ambros directly for availability, payment details, and delivery coordination.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><img src="assets/images/how_it_works_1.png" alt="" loading="lazy"><span class="step-number">1</span><h3>Choose your flavor</h3><p>Pick your favorite Ambros flavor and pack size.</p></article>
+          <article class="step-card"><img src="assets/images/how_it_works_2.png" alt="" loading="lazy"><span class="step-number">2</span><h3>Message or order via Shopee</h3><p>Shop online or contact 0935-522-0144 for direct orders.</p></article>
+          <article class="step-card"><img src="assets/images/how_it_works_3.png" alt="" loading="lazy"><span class="step-number">3</span><h3>Confirm payment</h3><p>Follow the payment instructions and send your proof for verification.</p></article>
+          <article class="step-card"><img src="assets/images/how_it_works_4.png" alt="" loading="lazy"><span class="step-number">4</span><h3>Receive your delivery</h3><p>Ambros will pack your order and share shipment details.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reseller" id="resellers" aria-labelledby="reseller-title">
+      <div class="container">
+        <div class="reseller-panel">
+          <div>
+            <p class="eyebrow">Resellers</p>
+            <h2 id="reseller-title">Bring Ilocos Cornik to Your Community</h2>
+            <p>Become an Ambros reseller and share authentic Ilokano crunch with more customers.</p>
+          </div>
+          <a class="btn" href="tel:+639355220144">Apply as Reseller</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Order, inquire, or partner with Ambros.</h2>
+          <div class="contact-list">
+            <a class="contact-item" href="https://maps.google.com/?q=Bagar%2C%20Candon%20City%2C%20Ilocos%20Sur">
+              <span>⌖</span>
+              <span>Bagar, Candon City, Ilocos Sur<small>Ambros Ilocos Cornik</small></span>
+            </a>
+            <a class="contact-item" href="tel:+639355220144">
+              <span>☎</span>
+              <span>0935-522-0144<small>Globe / direct contact</small></span>
+            </a>
+            <a class="contact-item" href="mailto:sales@ambrosilocoscornik.com">
+              <span>@</span>
+              <span>sales@ambrosilocoscornik.com<small>Sales and reseller inquiries</small></span>
+            </a>
+            <a class="contact-item" href="https://shopee.ph/mybizph">
+              <span>S</span>
+              <span>Shopee - Shop Now<small>Online ordering</small></span>
+            </a>
+          </div>
+          <p class="outlet-note">Existing site note: Ambros is also available through 15+ outlets. Contact the team for the latest outlet list near you.</p>
+        </div>
+        <div class="contact-art">
+          <img src="assets/images/ambros-sliderlogo.png" alt="Ambros Ilocos Cornik seal logo" loading="lazy" width="267" height="267">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="assets/images/ambroslogo.png" alt="Ambros Ilocos Cornik logo" width="120" height="94">
+          <p>Ambros Ilocos Cornik is a pioneer cornik manufacturer from Bagar, Candon City, Ilocos Sur, proudly making Ilokano pasalubong since 1980.</p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <div class="footer-links">
+            <a href="#products">Products</a>
+            <a href="#about">About</a>
+            <a href="#order">How to Order</a>
+            <a href="#resellers">Resellers</a>
+          </div>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <div class="footer-links">
+            <a href="tel:+639355220144">0935-522-0144</a>
+            <a href="mailto:sales@ambrosilocoscornik.com">sales@ambrosilocoscornik.com</a>
+            <a href="https://shopee.ph/mybizph">Shopee Store</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">Copyright &copy; 1980-<span id="year">2026</span> Ambros Ilocos Cornik. Bagar, Candon City, Ilocos Sur.</div>
+    </div>
+  </footer>
+
+  <a class="btn mobile-order" href="https://shopee.ph/mybizph">Order Ambros Cornik</a>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
